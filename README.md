@@ -26,6 +26,7 @@ reload) no longer leaves a door poll and a SignalR connection running. See [CHAN
 ## Requirements
 
 - openHAB 5.2 (the binding is built against the openHAB 5.2 add-ons reactor) and Java 21
+- **openHAB 5.3:** not affected by the move to Jetty 12 / Jakarta EE 10 - the binding uses no Jetty and no servlet API, and it builds and passes its tests against openHAB 5.3. The 5.2.5 JAR is expected to start on 5.3 unchanged, but this has not yet been confirmed on a live 5.3; reports welcome.
 - A Paxton Net2 server with the Net2 Local API licensed and enabled, and its API client ID
 - A Net2 operator account for the binding
 - Net2 Plus or Net2 Classic ACUs (see below)

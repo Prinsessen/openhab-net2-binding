@@ -56,6 +56,7 @@ detection of an ACU that has started to refuse every user.
 ## Requirements
 
 - openHAB 5.2, Java 21
+- **openHAB 5.3:** not affected by the move to Jetty 12 / Jakarta EE 10 - the binding uses no Jetty and no servlet API, and it builds and passes its tests against openHAB 5.3. The 5.2.5 JAR is expected to start on 5.3 unchanged, but this has not yet been confirmed on a live 5.3; reports welcome.
 - Paxton Net2 server with the Local API licensed and enabled, its API client ID, and a Net2 operator account
 - Net2 Plus or Net2 Classic ACUs (Net2 Nano and Paxlock are not supported)
 - Tested against Net2 v7.01
