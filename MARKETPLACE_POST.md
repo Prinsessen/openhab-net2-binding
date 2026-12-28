@@ -85,7 +85,7 @@ detection of an ACU that has started to refuse every user.
 | `controlTimed` | Number | RW | Open for N seconds |
 | `lastAccessUser` | String | RO | User named by the last event (entry or refusal) |
 | `lastAccessTime` | DateTime | RO | Time of the last event |
-| `entryLog` | String | RO | JSON, granted access only (types 20, 26) |
+| `entryLog` | String | RO | JSON, granted access only (types 20, 26, and 62 when the token opened the door) |
 | `accessEvent` | String | RO | JSON, every event that names a user, granted or refused |
 | `accessDenied` | String | RO | JSON, unknown token (type 23) |
 | `lockout` | Switch | RO | ON when the ACU refuses known users; OFF at the next entry |
