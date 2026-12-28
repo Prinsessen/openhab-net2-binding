@@ -1,6 +1,6 @@
 # Net2 Binding Examples
 
-Configuration examples for the Net2 binding 5.2.2: things, items, sitemaps, rules, alerts, the ACU lockout,
+Configuration examples for the Net2 binding 5.2.6: things, items, sitemaps, rules, alerts, the ACU lockout,
 the building lockdown, and an entry log dashboard in Grafana. Channel and parameter reference:
 [README.md](README.md).
 

@@ -14,7 +14,7 @@ From download to a working door in openHAB 5.2. Full reference: [README.md](READ
 
 ## 2. Install
 
-1. Download `org.openhab.binding.net2-5.2.2.jar` from the
+1. Download `org.openhab.binding.net2-5.2.6.jar` from the
    [releases](https://github.com/Prinsessen/openhab-net2-binding/releases).
 2. Copy it into the addons folder: `/usr/share/openhab/addons/` on an apt/deb installation,
    `$OPENHAB_HOME/addons/` otherwise. Remove an older Net2 JAR from that folder first.
