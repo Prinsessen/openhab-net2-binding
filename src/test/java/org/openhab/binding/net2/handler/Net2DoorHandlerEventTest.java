@@ -54,6 +54,15 @@ class Net2DoorHandlerEventTest {
     }
 
     @Test
+    void aTokenThatTogglesTheDoorOpenIsAnEntryAndTheOneThatClosesItIsNot() {
+        // a user whose token toggles the relay: 62/52 opened the door, 62/53 closed it (seen 2026-12-28)
+        assertTrue(Net2DoorHandler.isEntry(event("{\"eventType\":62,\"eventSubType\":52,\"userName\":\"Doe John\"}")));
+        assertFalse(Net2DoorHandler.isEntry(event("{\"eventType\":62,\"eventSubType\":53,\"userName\":\"Doe John\"}")));
+        assertFalse(Net2DoorHandler.isEntry(event("{\"eventType\":62,\"userName\":\"Doe John\"}")));
+        assertFalse(Net2DoorHandler.isEntry(event("{\"eventType\":62,\"eventSubType\":null,\"userName\":\"Doe John\"}")));
+    }
+
+    @Test
     void anEventWithoutATypeStillCountsAsAnEntry() {
         assertTrue(Net2DoorHandler.isEntry(event("{\"userName\":\"Doe John\"}")));
     }

@@ -177,7 +177,7 @@
 	<channel-type id="entryLog">
 		<item-type>String</item-type>
 		<label>Entry Log</label>
-		<description>JSON-formatted entry event, granted access only (event types 20 and 26):
+		<description>JSON-formatted entry event, granted access only (event types 20, 26 and 62 sub type 52):
 			{"firstName":"John","lastName":"Doe","doorName":"Front
 			Door","timestamp":"2026-01-10T18:04:01","doorId":1234567,"eventType":20,"eventSubType":0,"eventDescription":"Access
 			permitted - token only"}</description>

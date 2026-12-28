@@ -57,7 +57,7 @@ JUnit 5 tests in `src/test/java/org/openhab/binding/net2/handler/`:
 
 | Test | What it holds |
 |------|---------------|
-| `Net2DoorHandlerEventTest` | which events are entries (20, 26, no type) and which are not (refusals, the PIN step 16/17 sub type 82); the event JSON carries the type and names and no token number |
+| `Net2DoorHandlerEventTest` | which events are entries (20, 26, 62/52, no type) and which are not (refusals, the PIN step 16/17 sub type 82); the event JSON carries the type and names and no token number |
 | `Net2LockoutGuardTest` | the lockout guard: threshold, window, an entry between refusals, re-instate interval, automatic re-instate on and off, the PIN step cleared by the PIN, no lockout during a lockdown or for events Net2 names a lockdown refusal |
 | `Net2EventTypesTest` | reading Net2's event type lists in the shapes the API may answer, and learning names from the events themselves |
 | `Net2UserListTest` | every PIN field removed from the user list, at any depth; non-JSON gives an empty list |

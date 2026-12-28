@@ -117,7 +117,7 @@ Inbox, labelled with their Net2 name and with `doorId` as the representation pro
 | `controlTimed` | Number | command | Opens the door for the given number of seconds (`POST /commands/door/control`, TimedOpen on Relay1, LED flash 3). An invalid value opens for 1 second. |
 | `lastAccessUser` | String | read-only | The user named by the last event at the door - an entry **or a refusal** |
 | `lastAccessTime` | DateTime | read-only | Time of the last event at the door that carries a time - an entry, a refusal or a door event |
-| `entryLog` | String | read-only | JSON for **granted** access only (event types 20 and 26) |
+| `entryLog` | String | read-only | JSON for **granted** access only (event types 20 and 26, and 62 with sub type 52) |
 | `accessEvent` | String | read-only | JSON for every event that names a user, granted or refused (new in 5.2.2) |
 | `accessDenied` | String | read-only | JSON for a token Net2 does not know (event type 23), including the token number |
 | `lockout` | Switch | read-only | ON when the ACU refuses known users (see [ACU lockout and Re-Instate](#acu-lockout-and-re-instate)); OFF at the next entry (new in 5.2.2) |
@@ -196,6 +196,7 @@ Names reported by one Net2 v7.01 server, and what the binding does with them:
 | 29 | Door relock | activity report |
 | 46 | Door opened | activity report |
 | 47 | Door closed | activity report |
+| 62 | (token toggles the door relay) | sub type 52 = opened: `entryLog` and `accessEvent`, ends a lockout; sub type 53 = closed: `accessEvent` only |
 | 65 | Trigger and action rule was run | - |
 | 67 | Relay 2 opened | - |
 | 76 | Intruder alarm on partition | - |
@@ -240,7 +241,7 @@ One guard per door thing, in memory:
 - A **refusal** is an event of type 16, 17, 24, 25, 27 or 112 that names a known user.
 - When `lockoutThreshold` refusals (default 3) fall within `lockoutWindow` minutes (default 10) with no entry
   between them, `lockout` turns ON and a WARN line is logged.
-- An entry (20 or 26) clears the count; after a lockout it turns `lockout` OFF.
+- An entry (20, 26 or 62/52) clears the count; after a lockout it turns `lockout` OFF.
 - A refusal never counts while a lockdown switched on through the bridge's `lockdown` channel is active, nor
   when Net2 names the event a lockdown refusal (its name contains "Lockdown", as 112 "Access Denied - Lockdown
   in Progress"). The binding logs such a refusal at INFO as "refusal during a lockdown".

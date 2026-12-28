@@ -5,6 +5,15 @@ All notable changes to the Paxton Net2 Binding are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versions follow the openHAB
 release the binding is built for (5.2.x for openHAB 5.2).
 
+## [Unreleased]
+
+### Fixed
+- **A token that toggles the door open now counts as an entry.** Net2 can let a user's token toggle the door
+  relay: the door stays open until a token is presented again. Those events are type 62, sub type 52 when the
+  door opened and 53 when it closed, not 20. They reached `accessEvent`, but `entryLog` stayed empty at such a
+  door. Now 62/52 is an entry; 62/53 stays an `accessEvent` only, so a visit counts once.
+  Test: `aTokenThatTogglesTheDoorOpenIsAnEntryAndTheOneThatClosesItIsNot`.
+
 ## [5.2.5] - 2026-11-18
 
 ### Fixed

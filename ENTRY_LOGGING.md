@@ -8,7 +8,7 @@ How the Net2 binding reports who came in (`entryLog`) and every access event tha
 
 | Channel | Item type | Posted for |
 |---------|-----------|------------|
-| `entryLog` | String (read-only) | Granted access only: Net2 event types 20 "Access permitted - token only" and 26 "Access permitted - PIN only", or an event without an `eventType` (older servers) |
+| `entryLog` | String (read-only) | Granted access only: Net2 event types 20 "Access permitted - token only" and 26 "Access permitted - PIN only", 62 with sub type 52 (a token that toggles the door, and opened it), or an event without an `eventType` (older servers) |
 | `accessEvent` | String (read-only) | Every LiveEvent that names a user, granted or refused (new in 5.2.2) |
 | `accessDenied` | String (read-only) | A token Net2 does not know (event type 23); see the README |
 

@@ -309,15 +309,25 @@ public class Net2DoorHandler extends BaseThingHandler {
     /** Net2 event types that let the user in: 20 = access permitted (token), 26 = access permitted (PIN). */
     static final Set<Integer> ENTRY_EVENT_TYPES = Set.of(20, 26);
 
+    /** The event type of a token that toggles the door relay; sub type 52 = it opened the door, 53 = it closed it. */
+    static final int TOGGLE_EVENT_TYPE = 62;
+    static final int TOGGLE_OPENED_SUB_TYPE = 52;
+
     /**
-     * True when a LiveEvent is an entry. An event without an eventType counts as an entry, as it did
+     * True when a LiveEvent is an entry. A token that toggles the door is an entry when it opens the door,
+     * not when it closes it - else every visit would count twice. An event without an eventType counts as an entry, as it did
      * before the type was read (older Net2 servers).
      */
     static boolean isEntry(JsonObject payload) {
         if (!payload.has("eventType") || payload.get("eventType").isJsonNull()) {
             return true;
         }
-        return ENTRY_EVENT_TYPES.contains(payload.get("eventType").getAsInt());
+        int type = payload.get("eventType").getAsInt();
+        if (type == TOGGLE_EVENT_TYPE) {
+            return payload.has("eventSubType") && !payload.get("eventSubType").isJsonNull()
+                    && payload.get("eventSubType").getAsInt() == TOGGLE_OPENED_SUB_TYPE;
+        }
+        return ENTRY_EVENT_TYPES.contains(type);
     }
 
     /**
