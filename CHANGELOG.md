@@ -5,7 +5,7 @@ All notable changes to the Paxton Net2 Binding are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versions follow the openHAB
 release the binding is built for (5.2.x for openHAB 5.2).
 
-## [Unreleased]
+## [5.2.6] - 2026-12-28
 
 ### Fixed
 - **A token that toggles the door open now counts as an entry.** Net2 can let a user's token toggle the door

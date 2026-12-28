@@ -4,7 +4,13 @@ This binding connects openHAB to a Paxton Net2 access control server through the
 SignalR live events): door control, live door state, access logging, user management, building lockdown, and
 detection of an ACU that has started to refuse every user.
 
-## What is new in 5.2.5
+## What is new in 5.2.6
+
+- **A token that toggles the door open now counts as an entry.** Net2 can let a user's token toggle the door
+  relay: the door stays open until a token is presented again. Net2 reports that as event type 62, not 20, so
+  `entryLog` stayed empty at such a door. Now the opening is an entry; the closing only reaches `accessEvent`.
+
+## What was new in 5.2.5
 
 - **Nothing keeps running after a JAR replace or a things-file reload.** A server handler disposed while it
   was still connecting used to open a second SignalR connection and keep polling the doors every 10 minutes
@@ -56,7 +62,7 @@ detection of an ACU that has started to refuse every user.
 ## Requirements
 
 - openHAB 5.2, Java 21
-- **openHAB 5.3:** not affected by the move to Jetty 12 / Jakarta EE 10 - the binding uses no Jetty and no servlet API, and it builds and passes its tests against openHAB 5.3. The 5.2.5 JAR is expected to start on 5.3 unchanged, but this has not yet been confirmed on a live 5.3; reports welcome.
+- **openHAB 5.3:** not affected by the move to Jetty 12 / Jakarta EE 10 - the binding uses no Jetty and no servlet API, and it builds and passes its tests against openHAB 5.3. The 5.2.6 JAR is expected to start on 5.3 unchanged, but this has not yet been confirmed on a live 5.3; reports welcome.
 - Paxton Net2 server with the Local API licensed and enabled, its API client ID, and a Net2 operator account
 - Net2 Plus or Net2 Classic ACUs (Net2 Nano and Paxlock are not supported)
 - Tested against Net2 v7.01
@@ -156,7 +162,7 @@ refusal.
 
 ## Resources
 
-- **Download JAR (v5.2.5):** [org.openhab.binding.net2-5.2.5.jar](https://github.com/Prinsessen/openhab-net2-binding/releases/download/v5.2.5/org.openhab.binding.net2-5.2.5.jar) (about 70 KB)
+- **Download JAR (v5.2.6):** [org.openhab.binding.net2-5.2.6.jar](https://github.com/Prinsessen/openhab-net2-binding/releases/download/v5.2.6/org.openhab.binding.net2-5.2.6.jar) (about 70 KB)
 - **Install:** copy the JAR into the openHAB `addons` folder (`/usr/share/openhab/addons/` on apt installs,
   `$OPENHAB_HOME/addons/` otherwise); it is picked up without a restart. Remove an older Net2 JAR first.
 - **Source code:** [github.com/Prinsessen/openhab-net2-binding](https://github.com/Prinsessen/openhab-net2-binding)

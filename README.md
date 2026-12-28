@@ -4,8 +4,7 @@ This binding connects openHAB to a Paxton Net2 access control server through the
 SignalR live events). It controls doors, reports door state and access events, manages users, switches the
 Net2 building lockdown, and detects an ACU that has started to refuse every user.
 
-Current release: **5.2.5** (2026-11-18): a server handler disposed while it connects (JAR replace, things-file
-reload) no longer leaves a door poll and a SignalR connection running. See [CHANGELOG.md](CHANGELOG.md).
+Current release: **5.2.6** (2026-12-28): a token that toggles a door open now counts as an entry (`entryLog`). See [CHANGELOG.md](CHANGELOG.md).
 
 ## Features
 
@@ -26,7 +25,7 @@ reload) no longer leaves a door poll and a SignalR connection running. See [CHAN
 ## Requirements
 
 - openHAB 5.2 (the binding is built against the openHAB 5.2 add-ons reactor) and Java 21
-- **openHAB 5.3:** not affected by the move to Jetty 12 / Jakarta EE 10 - the binding uses no Jetty and no servlet API, and it builds and passes its tests against openHAB 5.3. The 5.2.5 JAR is expected to start on 5.3 unchanged, but this has not yet been confirmed on a live 5.3; reports welcome.
+- **openHAB 5.3:** not affected by the move to Jetty 12 / Jakarta EE 10 - the binding uses no Jetty and no servlet API, and it builds and passes its tests against openHAB 5.3. The 5.2.6 JAR is expected to start on 5.3 unchanged, but this has not yet been confirmed on a live 5.3; reports welcome.
 - A Paxton Net2 server with the Net2 Local API licensed and enabled, and its API client ID
 - A Net2 operator account for the binding
 - Net2 Plus or Net2 Classic ACUs (see below)
@@ -57,7 +56,7 @@ The following products do **not** work with the Net2 Local API and therefore not
 
 This is a custom binding, not part of the openHAB distribution.
 
-1. Download `org.openhab.binding.net2-5.2.5.jar` from the
+1. Download `org.openhab.binding.net2-5.2.6.jar` from the
    [GitHub releases](https://github.com/Prinsessen/openhab-net2-binding/releases).
 2. Copy it into the openHAB `addons` folder: `/usr/share/openhab/addons/` on an apt/deb installation,
    `$OPENHAB_HOME/addons/` otherwise. When upgrading, remove the previous Net2 JAR from that folder first, so
